@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Blatt öffnen</title>
+<body style="font:20px -apple-system,sans-serif;text-align:center;padding-top:30vh">
+<a id="a">Blatt öffnen</a>
+<script>
+var p = location.hash.slice(1);
+try { p = decodeURIComponent(p); } catch (e) {}
+if (p) {
+  var u = "shortcuts://run-shortcut?name=Uni-Blatt&input=text&text=" + encodeURIComponent(p);
+  document.getElementById("a").href = u;
+  location.replace(u);
+}
+</script>
+</body>
+</html>
